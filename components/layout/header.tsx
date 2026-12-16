@@ -6,14 +6,6 @@ import { ChevronDown, MapPin, Menu, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 import Image from "next/image"
 import { ProductSearch } from "@/components/products/product-search"
-import type { ProductSearchEntry } from "@/lib/product-search"
-
-const solutionCategories = [
-  { name: "Hospital Solutions", href: "/solutions#hospital" },
-  { name: "Clinical Solutions", href: "/solutions#clinical" },
-  { name: "Home Care Solutions", href: "/solutions#home-care" },
-  { name: "Emergency Care", href: "/solutions#emergency" },
-]
 
 const aboutCategories = [
   { name: "Our Company", href: "/about" },
@@ -22,13 +14,11 @@ const aboutCategories = [
   { name: "Leadership Team", href: "/about#team" },
 ]
 
-export function Header({ searchProducts, categories }: {
-  searchProducts: ProductSearchEntry[]
+export function Header({ categories }: {
   categories: { name: string; href: string }[]
 }) {
   const navItems = [
     { name: "Products", href: "/products", dropdown: [{ name: "All Products", href: "/products" }, ...categories] },
-    //{ name: "Solutions", href: "/solutions", dropdown: solutionCategories },
     { name: "About", href: "/about", dropdown: aboutCategories },
     { name: "Contact", href: "/contact", dropdown: null },
   ]
@@ -40,21 +30,14 @@ export function Header({ searchProducts, categories }: {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
-          {/* <Link href="/" className="flex items-center gap-2">
-            <div className="flex flex-col">
-              <span className="text-xl lg:text-2xl font-bold text-primary tracking-tight">CAREMATE</span>
-              <span className="text-[10px] lg:text-xs text-muted-foreground tracking-widest">MEDICAL DEVICE</span>
-            </div>
-          </Link>
-          */}
           <Link href="/" className="flex items-center">
             <Image
-              src="/logo/caremate-logo.png"
+              src="/generated/logo.webp"
               alt="Caremate Medical Device"
-              width={220}
-              height={60}
+              width={1406}
+              height={313}
               className="h-auto w-40 sm:w-[220px]"
-              priority
+              loading="eager"
             />
           </Link>
           
@@ -65,6 +48,13 @@ export function Header({ searchProducts, categories }: {
               <div
                 key={item.name}
                 className="relative"
+                onFocus={() => item.dropdown && setActiveDropdown(item.name)}
+                onBlur={event => {
+                  if (!event.currentTarget.contains(event.relatedTarget)) setActiveDropdown(null)
+                }}
+                onKeyDown={event => {
+                  if (event.key === "Escape") setActiveDropdown(null)
+                }}
                 onMouseEnter={() => item.dropdown && setActiveDropdown(item.name)}
                 onMouseLeave={() => setActiveDropdown(null)}
               >
@@ -100,7 +90,6 @@ export function Header({ searchProducts, categories }: {
           {/* Right Side Actions */}
           <div className="flex items-center gap-2">
             <ProductSearch
-              products={searchProducts}
               onOpen={() => {
                 setActiveDropdown(null)
                 setMobileMenuOpen(false)
@@ -116,6 +105,9 @@ export function Header({ searchProducts, categories }: {
 
             {/* Mobile Menu Button */}
             <button
+              type="button"
+              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileMenuOpen}
               className="lg:hidden p-2"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >

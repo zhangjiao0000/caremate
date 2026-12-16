@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
@@ -39,10 +40,11 @@ export async function generateMetadata({
     return { title: "Product Type Not Found | Caremate Medical Device" }
   }
 
-  return {
-    title: `${subcategory.name} | ${category.name.en} | Caremate`,
-    description: `Explore Caremate ${subcategory.name.toLowerCase()} and compare available models and specifications.`,
-  }
+  return pageMeta(
+    getSubcategoryPath(category.id, subcategory.id),
+    `${subcategory.name} | ${category.name.en} | Caremate`,
+    `Explore Caremate ${subcategory.name.toLowerCase()} and compare available models and specifications.`,
+  )
 }
 
 export default async function SubcategoryPage({ params }: SubcategoryPageProps) {
@@ -67,15 +69,15 @@ export default async function SubcategoryPage({ params }: SubcategoryPageProps) 
 
       <section className="bg-primary">
         <div className="mx-auto max-w-7xl px-4 py-12 text-primary-foreground sm:px-6 md:py-16 lg:px-8">
-          <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-primary-foreground/70">
+          <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-primary-foreground">
             {category.name.en}
           </p>
           <h1 className="text-3xl font-light wrap-break-word md:text-5xl">{subcategory.name}</h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-primary-foreground/80 md:text-lg">
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-primary-foreground md:text-lg">
             View product images, available models, features, and specifications for
             every Caremate product family in this group.
           </p>
-          <p className="mt-6 text-sm text-primary-foreground/70">
+          <p className="mt-6 text-sm text-primary-foreground">
             {subcategory.productCount} {subcategory.productCount === 1 ? "product family" : "product families"}
             {subcategory.skuCount > 0 && ` · ${subcategory.skuCount} ${subcategory.skuCount === 1 ? "model" : "models"}`}
           </p>
@@ -126,7 +128,7 @@ export default async function SubcategoryPage({ params }: SubcategoryPageProps) 
                         }`}
                       >
                         <span>{item.name}</span>
-                        <span className={item.id === subcategory.id ? "text-primary-foreground/70" : "text-muted-foreground"}>
+                        <span className={item.id === subcategory.id ? "text-primary-foreground" : "text-muted-foreground"}>
                           {item.productCount}
                         </span>
                       </Link>

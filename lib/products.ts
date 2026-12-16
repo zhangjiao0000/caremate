@@ -71,7 +71,7 @@ export type SubcategoryGroup = {
   skuCount: number
 }
 
-const productIndex = productIndexSource as unknown as ProductIndex
+const productIndex: ProductIndex = productIndexSource
 
 const categoryContent: Record<
   string,

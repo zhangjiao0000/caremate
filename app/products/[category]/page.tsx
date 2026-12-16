@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo"
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
@@ -33,10 +34,11 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
     return { title: "Product Category Not Found | Caremate Medical Device" }
   }
 
-  return {
-    title: `${category.name.en} | Caremate Products`,
-    description: getCategoryContent(category.id).description,
-  }
+  return pageMeta(
+    "/products/" + category.id,
+    `${category.name.en} | Caremate Products`,
+    getCategoryContent(category.id).description,
+  )
 }
 
 export default async function CategoryPage({ params }: CategoryPageProps) {
@@ -68,14 +70,14 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
       <section className="bg-primary">
         <div className="mx-auto max-w-7xl px-4 py-12 text-primary-foreground sm:px-6 md:py-16 lg:px-8">
-          <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-primary-foreground/70">
+          <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-primary-foreground">
             {content.eyebrow}
           </p>
           <h1 className="text-3xl font-light md:text-5xl">{category.name.en}</h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-primary-foreground/80 md:text-lg">
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-primary-foreground md:text-lg">
             {content.description}
           </p>
-          <p className="mt-6 text-sm text-primary-foreground/70">
+          <p className="mt-6 text-sm text-primary-foreground">
             {productCount} {productCount === 1 ? "product family" : "product families"}
             {skuCount > 0 && ` · ${skuCount} ${skuCount === 1 ? "model" : "models"}`}
           </p>
@@ -116,7 +118,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           </div>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {subcategories.map((subcategory) => {
+            {subcategories.map((subcategory, index) => {
               const coverProduct = subcategory.products.find(
                 (product) => product.id === content.featuredProductId,
               ) ?? subcategory.products[0]
@@ -132,6 +134,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                     {coverImage && (
                       <Image
                         src={getProductImageSrc(coverImage)}
+                        loading={index === 0 ? "eager" : "lazy"}
                         alt={coverImage.alt.en || subcategory.name}
                         fill
                         sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"

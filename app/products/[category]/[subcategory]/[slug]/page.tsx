@@ -1,3 +1,6 @@
+import { pageMeta } from "@/lib/seo"
+import { JsonLd } from "@/components/json-ld"
+import { absolute } from "@/lib/seo"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowRight, Check, Download } from "lucide-react"
@@ -11,6 +14,8 @@ import {
   getCategory,
   getProduct,
   getProductImageSrc,
+  getProductPath,
+  getHeroImage,
   getRelatedProducts,
   getSubcategory,
   products,
@@ -43,10 +48,13 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     product.features.en?.slice(0, 2).join(" ") ||
     `View models and product information for ${product.name.en} from Caremate Medical Device.`
 
-  return {
-    title: `${product.name.en} | Caremate Medical Device`,
-    description,
-  }
+  const model = product.variants[0]?.sku
+  return pageMeta(
+    getProductPath(product),
+    [product.name.en, model, "Caremate"].filter(Boolean).join(" | "),
+    model ? model + " — " + description : description,
+    getProductImageSrc(getHeroImage(product)),
+  )
 }
 
 export default async function ProductPage({ params }: ProductPageProps) {
@@ -69,6 +77,14 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   return (
     <div className="min-h-screen">
+      <JsonLd data={{
+        "@type": "Product",
+        name: product.name.en,
+        url: absolute(getProductPath(product)),
+        description: description || features.join(" ") || undefined,
+        image: absolute(getProductImageSrc(getHeroImage(product))),
+        sku: product.variants.length === 1 ? product.variants[0].sku : undefined,
+      }} />
       <ProductBreadcrumbs
         items={[
           { label: "Home", href: "/" },

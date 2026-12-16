@@ -62,7 +62,11 @@ export function CertificationsSection() {
                 className={`${certificate.landscape ? "w-[86vw] max-w-[380px]" : "w-[72vw] max-w-[230px] md:w-[192px]"} shrink-0 snap-start`}
               >
                 <div className="h-[320px] md:h-[270px] flex items-center justify-center">
-                  <div
+                  <a
+                    href={certificate.image}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={certificate.title + " (full resolution)"}
                     className={`relative overflow-hidden bg-white border border-background/20 shadow-sm ${certificate.landscape ? "w-full aspect-[1190/841]" : "h-full aspect-[595/841]"}`}
                   >
                     <Image
@@ -72,7 +76,7 @@ export function CertificationsSection() {
                       sizes={certificate.landscape ? "(max-width: 768px) 86vw, 380px" : "(max-width: 768px) 72vw, 192px"}
                       className="object-contain"
                     />
-                  </div>
+                  </a>
                 </div>
                 <figcaption className="mt-4 min-h-10 text-sm font-medium leading-snug text-center text-background/90">
                   {certificate.title}
