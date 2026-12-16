@@ -1,8 +1,8 @@
 name: Mobile Lighthouse
 on:
   workflow_dispatch:
-  push:
-    branches: ["phase1/**"]
+  pull_request:
+    branches: [main, "fix/security-performance"]
     paths:
       - ".github/workflows/lighthouse.yml"
       - "scripts/**"
@@ -26,21 +26,43 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
+          path: candidate
+      - name: Check out the PR base for paired measurements
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+          path: baseline
+          ref: ${{ github.event.pull_request.base.sha }}
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: "22"
       - run: corepack enable
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm build
-      - name: Audit local production server
+      - name: Build production sites
         run: |
-          pnpm add --dir "$RUNNER_TEMP" lighthouse@13.8.0
+          for site in candidate baseline; do
+            if [ -d "$site" ]; then
+              (cd "$site" && pnpm install --frozen-lockfile && pnpm build)
+            fi
+          done
+      - name: Measure both builds on the same runner
+        run: |
+          (cd candidate && pnpm add --dir "$RUNNER_TEMP" lighthouse@13.8.0)
           export PATH="$RUNNER_TEMP/node_modules/.bin:$PATH"
           google-chrome --version
           lighthouse --version
-          node node_modules/next/dist/bin/next start --hostname 127.0.0.1 &
-          server=$!
-          trap 'kill "$server"' EXIT
-          sleep 1
-          curl -fsS --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:3000/ -o /dev/null
-          node scripts/lighthouse.mjs
+          measure() (
+            set -e
+            echo "MEASURING $1 round $2"
+            cd "$1"
+            node node_modules/next/dist/bin/next start --hostname 127.0.0.1 &
+            server=$!
+            trap 'kill "$server"; wait "$server"' EXIT
+            sleep 1
+            curl -fsS --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:3000/ -o /dev/null
+            node "$GITHUB_WORKSPACE/candidate/scripts/lighthouse.mjs"
+          )
+          for round in 1 2 3; do
+            if [ -d baseline ]; then measure baseline "$round"; fi
+            measure candidate "$round"
+          done

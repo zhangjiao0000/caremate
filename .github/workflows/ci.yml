@@ -2,7 +2,7 @@ name: Build and dependency audit
 
 on:
   push:
-    branches: [main, "fix/**", "phase1/**"]
+    branches: [main, "fix/**"]
   pull_request:
     branches: [main, "fix/security-performance"]
   workflow_dispatch:
