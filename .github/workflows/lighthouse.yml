@@ -57,7 +57,12 @@ jobs:
             cd "$1"
             node node_modules/next/dist/bin/next start --hostname 127.0.0.1 &
             server=$!
-            trap 'kill "$server"; wait "$server"' EXIT
+            stop_server() {
+              kill -TERM "$server"
+              # Next may handle TERM itself or exit by the requested signal (128 + 15).
+              wait "$server" || test "$?" -eq 143
+            }
+            trap stop_server EXIT
             sleep 1
             curl -fsS --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:3000/ -o /dev/null
             node "$GITHUB_WORKSPACE/candidate/scripts/lighthouse.mjs"
