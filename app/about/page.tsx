@@ -1,13 +1,13 @@
-import Image from "next/image"
+import { CompanyPhoto } from "@/components/company-photo"
+import { pageMeta } from "@/lib/seo"
 import Link from "next/link"
 import { ArrowRight, Award, Shield, Users, Globe } from "lucide-react"
-import type { Metadata } from "next"
 import { CertificationsSection } from "@/components/certifications-section"
 
-export const metadata: Metadata = {
-  title: "About Us | Caremate Medical Device",
-  description: "Learn about Caremate Medical Device - our mission, quality standards, and commitment to healthcare excellence.",
-}
+export const metadata = pageMeta(
+  "/about", "About Us | Caremate Medical Device",
+  "Learn about Caremate Medical Device - our mission, quality standards, and commitment to healthcare excellence.",
+)
 
 const values = [
   {
@@ -56,7 +56,7 @@ export default function AboutPage() {
           <h1 className="text-3xl md:text-4xl lg:text-5xl font-light text-primary-foreground mb-4">
             About Caremate
           </h1>
-          <p className="text-primary-foreground/80 max-w-2xl mx-auto">
+          <p className="text-primary-foreground max-w-2xl mx-auto">
             Dedicated to creating exceptional medical devices that empower healthcare professionals and improve patient outcomes.
           </p>
         </div>
@@ -68,12 +68,7 @@ export default function AboutPage() {
           <div className="flex flex-col md:flex-row items-center gap-8 md:gap-16">
             <div className="w-full md:w-1/2">
               <div className="relative aspect-[4/3] overflow-hidden">
-                <Image
-                  src="/images/about-company.jpg"
-                  alt="Caremate Medical Device facility"
-                  fill
-                  className="object-cover"
-                />
+                <CompanyPhoto src="/images/about-company.jpg" alt="Caremate Medical Device facility" eager />
               </div>
             </div>
             <div className="w-full md:w-1/2">
@@ -127,12 +122,7 @@ export default function AboutPage() {
           <div className="flex flex-col md:flex-row-reverse items-center gap-8 md:gap-16">
             <div className="w-full md:w-1/2">
               <div className="relative aspect-[4/3] overflow-hidden">
-                <Image
-                  src="/images/quality-control.jpg"
-                  alt="Quality control laboratory"
-                  fill
-                  className="object-cover"
-                />
+                <CompanyPhoto src="/images/quality-control.jpg" alt="Quality control laboratory" />
               </div>
             </div>
             <div className="w-full md:w-1/2">
@@ -205,12 +195,7 @@ export default function AboutPage() {
           <div className="flex flex-col md:flex-row items-center gap-8 md:gap-16">
             <div className="w-full md:w-1/2">
               <div className="relative aspect-[4/3] overflow-hidden">
-                <Image
-                  src="/images/team.jpg"
-                  alt="Caremate leadership team"
-                  fill
-                  className="object-cover"
-                />
+                <CompanyPhoto src="/images/team.jpg" alt="Caremate leadership team" />
               </div>
             </div>
             <div className="w-full md:w-1/2">
@@ -241,7 +226,7 @@ export default function AboutPage() {
           <h2 className="text-2xl md:text-3xl font-medium text-primary-foreground mb-4">
             Partner With Caremate
           </h2>
-          <p className="text-primary-foreground/80 max-w-2xl mx-auto mb-8">
+          <p className="text-primary-foreground max-w-2xl mx-auto mb-8">
             Ready to experience the Caremate difference? Contact us to learn how our products can support your healthcare organization.
           </p>
           <Link

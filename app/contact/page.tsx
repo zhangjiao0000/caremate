@@ -1,5 +1,5 @@
+import { pageMeta } from "@/lib/seo"
 import { MapPin, Phone, Mail, Clock } from "lucide-react"
-import type { Metadata } from "next"
 
 const contactInfo = [
   {
@@ -24,10 +24,10 @@ const contactInfo = [
   },
 ]
 
-export const metadata: Metadata = {
-  title: "Contact Us | Caremate Medical Device",
-  description: "Contact the Caremate Medical Device team for product information and sales inquiries.",
-}
+export const metadata = pageMeta(
+  "/contact", "Contact Us | Caremate Medical Device",
+  "Contact the Caremate Medical Device team for product information and sales inquiries.",
+)
 
 export default function ContactPage() {
   return (
@@ -38,7 +38,7 @@ export default function ContactPage() {
           <h1 className="text-3xl md:text-4xl lg:text-5xl font-light text-primary-foreground mb-4">
             Contact Us
           </h1>
-          <p className="text-primary-foreground/80 max-w-2xl mx-auto">
+          <p className="text-primary-foreground max-w-2xl mx-auto">
             Have questions? We&apos;re here to help. Reach out to our team and we&apos;ll get back to you promptly.
           </p>
         </div>
@@ -56,7 +56,7 @@ export default function ContactPage() {
                 <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center mx-auto mb-4">
                   <info.icon className="w-6 h-6 text-primary-foreground" />
                 </div>
-                <h3 className="font-medium text-foreground mb-2">{info.title}</h3>
+                <h2 className="font-medium text-foreground mb-2">{info.title}</h2>
                 {info.lines.map((line) => (
                   <p key={line} className="text-sm text-muted-foreground">
                     {line}
@@ -70,7 +70,7 @@ export default function ContactPage() {
 
 
       {/* FAQ Section */}
-      <section className="py-12 md:py-20 bg-muted/30">
+      <section id="faq" className="py-12 md:py-20 bg-muted/30">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-10">
             <p className="text-xs uppercase tracking-widest text-primary mb-2">FAQ</p>

@@ -1,3 +1,6 @@
+import { CompanyPhoto } from "@/components/company-photo"
+import { absolute, pageMeta } from "@/lib/seo"
+import { JsonLd } from "@/components/json-ld"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
@@ -9,13 +12,10 @@ function categoryCoverSrc(categoryId: string) {
   return getProductImageSrc(getHeroImage(getCategoryCoverProduct(categoryId)))
 }
 
-const productCategories = [
-  { name: "All Products", href: "/products" },
-  { name: "Stethoscopes", href: "/products/stethoscopes" },
-  { name: "Blood Pressure Monitors", href: "/products/blood-pressure-monitoring" },
-  { name: "Pressure Infuser Bags", href: "/products/patient-care/pressure-infusors" },
-  { name: "DVT Sleeves", href: "/products/compression-therapy/dvt-compression-sleeves" },
-]
+export const metadata = pageMeta(
+  "/", "Caremate Medical Device | Professional Medical Equipment",
+  "Browse Caremate blood pressure monitors, stethoscopes, DVT sleeves and pressure infuser bags. Compare models, view the catalogue and contact our team.",
+)
 
 const featuredProducts = [
   {
@@ -52,8 +52,14 @@ const featuredProducts = [
 
 export default function HomePage() {
   return (
-    
+
     <div className="min-h-screen">
+      <JsonLd data={{
+        "@type": "Organization",
+        name: "Caremate Medical Device Co. Ltd.",
+        url: absolute("/"),
+        logo: absolute("/logo/caremate-logo.png"),
+      }} />
       {/* Top Catalogue Bar */}
       <section className="bg-foreground text-background">
         <div className="max-w-7xl mx-auto px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm">
@@ -71,10 +77,25 @@ export default function HomePage() {
           </Link>
         </div>
       </section>
-      
+
       {/* Hero Section */}
       <section className="relative">
         <picture>
+          <source
+            type="image/avif"
+            media="(max-width: 639px)"
+            srcSet="/generated/home-hero-mobile.avif"
+            width={600}
+            height={630}
+          />
+          <source
+            type="image/avif"
+            media="(max-width: 1199px)"
+            srcSet="/generated/home-hero-tablet.avif"
+            width={1136}
+            height={416}
+          />
+          <source type="image/avif" srcSet="/generated/home-hero.avif" width={1920} height={330} />
           <source
             media="(max-width: 639px)"
             srcSet="/images/home-hero-mobile.webp"
@@ -97,7 +118,7 @@ export default function HomePage() {
             fetchPriority="high"
           />
         </picture>
-        
+
         {/* Blue Banner */}
         <div className="bg-primary py-6 px-4">
           <div className="max-w-7xl mx-auto">
@@ -107,22 +128,6 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Category Links */}
-        {/* <div className="bg-muted border-b border-border">
-          <div className="max-w-7xl mx-auto px-4 py-4">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {productCategories.map((category) => (
-                <Link
-                  key={category.name}
-                  href={category.href}
-                  className="flex items-center justify-center px-4 py-3 bg-background border border-border text-sm font-medium text-foreground hover:border-primary hover:text-primary transition-colors text-center"
-                >
-                  {category.name} <ArrowRight className="w-4 h-4 ml-2" />
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>*/}
       </section>
 
       {/* About Company Section */}
@@ -131,27 +136,22 @@ export default function HomePage() {
           <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
             <div className="w-full md:w-1/2">
               <div className="relative aspect-[4/3] overflow-hidden">
-                <Image
-                  src="/images/about-company.jpg"
-                  alt="Caremate Medical Device manufacturing facility"
-                  fill
-                  className="object-cover"
-                />
+                <CompanyPhoto src="/images/about-company.jpg" alt="Caremate Medical Device manufacturing facility" />
               </div>
             </div>
             <div className="w-full md:w-1/2">
               <p className="text-xs uppercase tracking-widest text-primary mb-2">About Us</p>
-              <h3 className="text-xl md:text-2xl font-medium text-foreground mb-4">We Are Caremate Medical Device</h3>
+              <h2 className="text-xl md:text-2xl font-medium text-foreground mb-4">We Are Caremate Medical Device</h2>
               <p className="text-muted-foreground leading-relaxed mb-6">
-                Caremate was an early pioneer of a global production model, sourcing components from the world&apos;s leading 
-                ISO 9000 manufacturers then hand-fabricating domestically. Today, more than 50% of our products are 
+                Caremate was an early pioneer of a global production model, sourcing components from the world&apos;s leading
+                ISO 9000 manufacturers then hand-fabricating domestically. Today, more than 50% of our products are
                 assembled, tested, and packaged in our state-of-the-art facility.
               </p>
               <Link
                 href="/about"
                 className="inline-block px-8 py-3 bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
               >
-                Learn more <ArrowRight className="inline-block w-4 h-4 ml-1" />
+                Our company <ArrowRight className="inline-block w-4 h-4 ml-1" />
               </Link>
             </div>
           </div>
@@ -166,14 +166,14 @@ export default function HomePage() {
             Track, Trend, and Take Control of Your Health
           </h2>
           <p className="max-w-3xl mx-auto text-muted-foreground leading-relaxed">
-            The Caremate line of medical devices brings hospital-grade accuracy directly to healthcare facilities and homes. 
+            The Caremate line of medical devices brings hospital-grade accuracy directly to healthcare facilities and homes.
             Featuring advanced measurement technology and thoughtful designs, our products deliver fast, reliable, and stress-free results.
           </p>
           <Link
             href="/products"
             className="inline-block mt-6 px-8 py-3 bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
           >
-            Learn more <ArrowRight className="inline-block w-4 h-4 ml-1" />
+            Browse products <ArrowRight className="inline-block w-4 h-4 ml-1" />
           </Link>
         </div>
       </section>
@@ -207,12 +207,19 @@ export default function HomePage() {
             <div className={`flex flex-col ${product.reverse ? 'md:flex-row-reverse' : 'md:flex-row'} items-center gap-8 md:gap-12`}>
               <div className="w-full md:w-1/2">
                 <div className="relative aspect-[4/3] overflow-hidden">
-                  <Image
-                    src={product.image}
-                    alt={product.title}
-                    fill
-                    className={product.fit ?? "object-cover"}
-                  />
+                  <picture>
+                    {product.image.endsWith(".jpg") && (
+                      <source type="image/avif" srcSet={product.image.replace("/images/", "/generated/").replace(".jpg", ".avif")} />
+                    )}
+                    <Image
+                      src={product.image}
+                      alt={product.title}
+                      fill
+                      loading="lazy"
+                      fetchPriority="low"
+                      className={product.fit ?? "object-cover"}
+                    />
+                  </picture>
                 </div>
               </div>
               <div className="w-full md:w-1/2">
@@ -223,73 +230,13 @@ export default function HomePage() {
                   href={product.href}
                   className="inline-block px-8 py-3 bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
                 >
-                  Learn more <ArrowRight className="inline-block w-4 h-4 ml-1" />
+                  View {product.title} <ArrowRight className="inline-block w-4 h-4 ml-1" />
                 </Link>
               </div>
             </div>
           </div>
         </section>
       ))}
-
-      
-
-      
-
-      {/* Product Catalog CTA */}
-      {/* <section className="py-12 md:py-16 bg-background">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
-            <div className="w-full md:w-1/2">
-              <p className="text-xs uppercase tracking-widest text-primary mb-2">Product Catalog</p>
-              <h3 className="text-xl md:text-2xl font-medium text-foreground mb-4">View the Caremate Catalog</h3>
-              <p className="text-muted-foreground leading-relaxed mb-6">
-                Our latest full-line catalog is here! Inside you&apos;ll find our complete range of Blood Pressure Monitors, 
-                Stethoscopes, DVT Sleeves, and Infusion Pressure Bags, along with dozens of upgrades across nearly every product family.
-              </p>
-              <Link
-                href="/products"
-                className="inline-block px-8 py-3 bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
-              >
-                View Products <ArrowRight className="inline-block w-4 h-4 ml-1" />
-              </Link>
-            </div>
-            <div className="w-full md:w-1/2">
-              <div className="relative aspect-[4/3] overflow-hidden bg-muted flex items-center justify-center">
-                <div className="grid grid-cols-2 gap-4 p-8">
-                  <Image
-                    src="/images/blood-pressure-monitor.jpg"
-                    alt="Blood pressure monitor"
-                    width={200}
-                    height={150}
-                    className="object-cover"
-                  />
-                  <Image
-                    src="/images/stethoscope.jpg"
-                    alt="Stethoscope"
-                    width={200}
-                    height={150}
-                    className="object-cover"
-                  />
-                  <Image
-                    src="/images/dvt-sleeve.jpg"
-                    alt="DVT Sleeve"
-                    width={200}
-                    height={150}
-                    className="object-cover"
-                  />
-                  <Image
-                    src="/images/infusion-bag.jpg"
-                    alt="Infusion bag"
-                    width={200}
-                    height={150}
-                    className="object-cover"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section> */}
 
       {/* Quick Info Cards */}
       <section className="py-12 md:py-16 bg-muted/30">
@@ -302,7 +249,7 @@ export default function HomePage() {
                 Access product guides, training materials, and healthcare resources.
               </p>
               <Link href="/products" className="text-primary hover:underline text-sm font-medium">
-                Learn More <ArrowRight className="inline-block w-4 h-4 ml-1" />
+                Explore products <ArrowRight className="inline-block w-4 h-4 ml-1" />
               </Link>
             </div>
             <div className="bg-background p-8 border border-border">
@@ -311,7 +258,7 @@ export default function HomePage() {
               <p className="text-muted-foreground leading-relaxed mb-4">
                 Find answers to common questions about our products and services.
               </p>
-              <Link href="/contact" className="text-primary hover:underline text-sm font-medium">
+              <Link href="/contact#faq" className="text-primary hover:underline text-sm font-medium">
                 Get Support <ArrowRight className="inline-block w-4 h-4 ml-1" />
               </Link>
             </div>
@@ -327,21 +274,21 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4">
           <div className="flex flex-col md:flex-row items-center gap-8">
             <div className="w-full md:w-1/3 bg-primary p-8 text-primary-foreground">
-              <p className="text-xs uppercase tracking-widest mb-2 opacity-80">About Us</p>
+              <p className="text-xs uppercase tracking-widest mb-2">About Us</p>
               <h3 className="text-2xl font-bold">Caremate Medical Device</h3>
             </div>
             <div className="w-full md:w-2/3">
               <h4 className="text-xl font-medium text-foreground mb-4">About Caremate</h4>
               <p className="text-muted-foreground leading-relaxed mb-4">
-                Diagnostic instruments of extraordinary design, exceptional quality, and superior performance — 
-                all with the industry&apos;s most comprehensive warranties. For over 20 years, healthcare professionals 
+                Diagnostic instruments of extraordinary design, exceptional quality, and superior performance —
+                all with the industry&apos;s most comprehensive warranties. For over 20 years, healthcare professionals
                 and institutions have relied on Caremate.
               </p>
               <Link
                 href="/about"
                 className="inline-block px-8 py-3 bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
               >
-                Watch Now <ArrowRight className="inline-block w-4 h-4 ml-1" />
+                About Caremate <ArrowRight className="inline-block w-4 h-4 ml-1" />
               </Link>
             </div>
           </div>

@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import { pageMeta } from "@/lib/seo"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, Download } from "lucide-react"
@@ -14,11 +14,10 @@ import {
   productCategories,
 } from "@/lib/products"
 
-export const metadata: Metadata = {
-  title: "Products | Caremate Medical Device",
-  description:
-    "Browse the complete Caremate medical device catalogue by product category, subcategory, and model.",
-}
+export const metadata = pageMeta(
+  "/products", "Products | Caremate Medical Device",
+  "Browse the complete Caremate medical device catalogue by product category, subcategory, and model.",
+)
 
 export default function ProductsPage() {
   return (
@@ -26,13 +25,13 @@ export default function ProductsPage() {
       <section className="bg-primary">
         <div className="mx-auto max-w-7xl px-4 py-14 text-primary-foreground sm:px-6 md:py-20 lg:px-8">
           <div className="max-w-3xl">
-            <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-primary-foreground/70">
+            <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-primary-foreground">
               Caremate product catalogue
             </p>
             <h1 className="text-3xl font-light leading-tight md:text-5xl">
               Medical products, organized for easier selection.
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-primary-foreground/80 md:text-lg">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-primary-foreground md:text-lg">
               Explore the complete Caremate range by product type, then compare
               available models, images, features, and specifications.
             </p>

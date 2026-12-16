@@ -4,14 +4,14 @@ import { MapPin, Mail, Phone, HelpCircle, Download, Facebook, Linkedin, Instagra
 
 const quickLinks = [
   { name: "Contact Us", href: "/contact", icon: MapPin },
-  { name: "FAQs", href: "/contact", icon: HelpCircle },
+  { name: "FAQs", href: "/contact#faq", icon: HelpCircle },
   { name: "Download Catalogue", href: catalogueUrl, icon: Download, external: true },
 ]
 
 const footerLinks = [
-  { name: "Privacy Policy", href: "/privacy" },
-  { name: "Terms of Use", href: "/terms" },
-  { name: "Careers", href: "/careers" },
+  { name: "Products", href: "/products" },
+  { name: "About", href: "/about" },
+  { name: "Contact", href: "/contact" },
 ]
 
 export function Footer() {
@@ -78,13 +78,13 @@ export function Footer() {
             </div>
 
             <div className="flex items-center gap-4">
-              <Link href="http://www.facebook.com/carematemed" className="w-8 h-8 rounded-full bg-primary flex items-center justify-center hover:bg-primary/90 transition-colors">
+              <Link aria-label="Facebook" href="https://www.facebook.com/carematemed" className="w-8 h-8 rounded-full bg-primary flex items-center justify-center hover:bg-primary/90 transition-colors">
                 <Facebook className="w-4 h-4 text-primary-foreground" />
               </Link>
-              <Link href="https://www.linkedin.com/company/caremate-medical/" className="w-8 h-8 rounded-full bg-primary flex items-center justify-center hover:bg-primary/90 transition-colors">
+              <Link aria-label="LinkedIn" href="https://www.linkedin.com/company/caremate-medical/" className="w-8 h-8 rounded-full bg-primary flex items-center justify-center hover:bg-primary/90 transition-colors">
                 <Linkedin className="w-4 h-4 text-primary-foreground" />
               </Link>
-              <Link href="https://www.instagram.com/carematemedical/" className="w-8 h-8 rounded-full bg-primary flex items-center justify-center hover:bg-primary/90 transition-colors">
+              <Link aria-label="Instagram" href="https://www.instagram.com/carematemedical/" className="w-8 h-8 rounded-full bg-primary flex items-center justify-center hover:bg-primary/90 transition-colors">
                 <Instagram className="w-4 h-4 text-primary-foreground" />
               </Link>
             </div>

@@ -12,7 +12,16 @@ function normalize(value: string) {
   return value.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim()
 }
 
-export function searchProducts(entries: ProductSearchEntry[], query: string) {
+export function prepareSearch(entries: ProductSearchEntry[]) {
+  return entries.map(entry => {
+    const models = entry.skus.map(sku => normalize(sku).replace(/\s/g, ""))
+    const name = normalize(entry.name)
+    const searchable = normalize([entry.name, entry.category, ...entry.skus, entry.keywords, ...models].join(" "))
+    return { entry, models, name, searchable }
+  })
+}
+
+export function searchProducts(entries: ReturnType<typeof prepareSearch>, query: string) {
   const normalizedQuery = normalize(query)
   if (!normalizedQuery) return []
 
@@ -20,10 +29,7 @@ export function searchProducts(entries: ProductSearchEntry[], query: string) {
   const compactQuery = normalizedQuery.replace(/\s/g, "")
 
   return entries
-    .map((entry) => {
-      const models = entry.skus.map((sku) => normalize(sku).replace(/\s/g, ""))
-      const name = normalize(entry.name)
-      const searchable = `${normalize(`${entry.name} ${entry.category} ${entry.skus.join(" ")} ${entry.keywords}`)} ${models.join(" ")}`
+    .map(({ entry, models, name, searchable }) => {
       const exactModel = models.findIndex((model) => model === compactQuery)
       const modelIndex = exactModel >= 0 ? exactModel : models.findIndex((model) => model === "cm" + compactQuery)
       const partialModel = models.some((model) => model.includes(compactQuery))

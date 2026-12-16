@@ -53,7 +53,7 @@ export function ProductModels({ name, category, images, variants, children }: Pr
   function chooseModel(next: ProductVariant) {
     setModel(next)
     setPreview(undefined)
-    window.history.replaceState(null, "", modelHash(next.sku))
+    window.history.replaceState(window.history.state, "", modelHash(next.sku))
   }
 
   // Never attribute another model's photograph to the selected SKU.
@@ -61,8 +61,7 @@ export function ProductModels({ name, category, images, variants, children }: Pr
   const shared = images.filter((image) => !image.modelSkus?.length)
   const gallery = [...matching, ...shared]
   const primary = preview ?? matching.find((image) => image.role === "hero") ??
-    matching[0] ?? shared.find((image) => image.role === "hero") ?? shared[0] ??
-    images.find((image) => image.role === "hero")
+    matching[0] ?? shared.find((image) => image.role === "hero") ?? shared[0]
   const specifications = model?.specifications?.en ?? []
 
   return (
@@ -101,6 +100,7 @@ export function ProductModels({ name, category, images, variants, children }: Pr
       </div>
 
       <div className="mt-6 min-w-0 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:mt-0">
+        {!primary && <p className="p-6">No image available for {model?.sku ?? name}.</p>}
         {primary && (
           <figure className="border border-border bg-muted/30">
             <div className="relative aspect-square">
@@ -108,16 +108,12 @@ export function ProductModels({ name, category, images, variants, children }: Pr
                 src={primary.src}
                 alt={primary.alt}
                 fill
-                priority
+                loading="eager"
+                fetchPriority="high"
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-contain p-8 md:p-12"
               />
             </div>
-            {!!primary.modelSkus?.length && !primary.modelSkus.includes(model?.sku) && (
-              <figcaption className="border-t border-border px-3 py-2 text-xs text-muted-foreground">
-                Shown: {primary.modelSkus.join(" · ")}
-              </figcaption>
-            )}
           </figure>
         )}
 

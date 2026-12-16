@@ -4,7 +4,7 @@ on:
   push:
     branches: [main, "fix/**"]
   pull_request:
-    branches: [main]
+    branches: [main, "fix/security-performance"]
   workflow_dispatch:
 
 permissions:
@@ -15,20 +15,35 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: "22"
       - name: Enable pinned package manager
         run: corepack enable
       - name: Install locked dependencies
         run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm test
       - name: Type check
         run: pnpm typecheck
       - name: Production build
+        env:
+          SITE_URL: https://caremate.example
+          ALLOW_INDEXING: "true"
         run: pnpm build
+      - name: Browser checks
+        env:
+          EXPECTED_ORIGIN: https://caremate.example
+        run: |
+          node node_modules/next/dist/bin/next start --hostname 127.0.0.1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          sleep 1
+          curl -fsS --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:3000/ -o /dev/null
+          pnpm test:browser
       - name: Audit dependencies
         if: ${{ !cancelled() }}
-        run: pnpm audit --audit-level high
+        run: pnpm audit

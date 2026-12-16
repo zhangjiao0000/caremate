@@ -1,12 +1,12 @@
-import Image from "next/image"
+import { CompanyPhoto } from "@/components/company-photo"
+import { pageMeta } from "@/lib/seo"
 import Link from "next/link"
 import { ArrowRight, Building2, Stethoscope, Home, Ambulance } from "lucide-react"
-import type { Metadata } from "next"
 
-export const metadata: Metadata = {
-  title: "Solutions | Caremate Medical Device",
-  description: "Healthcare solutions for hospitals, clinics, home care, and emergency services. Find the right medical device solutions for your needs.",
-}
+export const metadata = pageMeta(
+  "/solutions", "Solutions | Caremate Medical Device",
+  "Healthcare solutions for hospitals, clinics, home care, and emergency services. Find the right medical device solutions for your needs.",
+)
 
 const solutions = [
   {
@@ -80,7 +80,7 @@ export default function SolutionsPage() {
           <h1 className="text-3xl md:text-4xl lg:text-5xl font-light text-primary-foreground mb-4">
             Healthcare Solutions
           </h1>
-          <p className="text-primary-foreground/80 max-w-2xl mx-auto">
+          <p className="text-primary-foreground max-w-2xl mx-auto">
             Tailored medical device solutions for every healthcare environment, from hospitals to home care.
           </p>
         </div>
@@ -115,12 +115,7 @@ export default function SolutionsPage() {
             <div className={`flex flex-col ${index % 2 === 1 ? 'md:flex-row-reverse' : 'md:flex-row'} items-start gap-8 md:gap-16`}>
               <div className="w-full md:w-1/2">
                 <div className="relative aspect-[4/3] overflow-hidden">
-                  <Image
-                    src={solution.image}
-                    alt={solution.name}
-                    fill
-                    className="object-cover"
-                  />
+                  <CompanyPhoto src={solution.image} alt={solution.name} />
                 </div>
               </div>
               <div className="w-full md:w-1/2">
@@ -176,7 +171,7 @@ export default function SolutionsPage() {
           <h2 className="text-2xl md:text-3xl font-medium text-primary-foreground mb-4">
             Custom Solutions Available
           </h2>
-          <p className="text-primary-foreground/80 max-w-2xl mx-auto mb-8">
+          <p className="text-primary-foreground max-w-2xl mx-auto mb-8">
             Don&apos;t see exactly what you need? Our team can work with you to develop customized solutions for your unique healthcare environment.
           </p>
           <Link
