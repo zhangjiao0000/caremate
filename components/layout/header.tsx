@@ -3,7 +3,6 @@
 import Link from "next/link"
 import { useState } from "react"
 import { ChevronDown, MapPin, Menu, X } from "lucide-react"
-import { cn } from "@/lib/utils"
 import Image from "next/image"
 import { ProductSearch } from "@/components/products/product-search"
 
@@ -30,7 +29,7 @@ export function Header({ categories }: {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
-          <Link href="/" className="flex items-center">
+          <Link prefetch={false} href="/" className="flex items-center">
             <Image
               src="/generated/logo.webp"
               alt="Caremate Medical Device"
@@ -40,7 +39,6 @@ export function Header({ categories }: {
               loading="eager"
             />
           </Link>
-          
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-1">
@@ -60,10 +58,10 @@ export function Header({ categories }: {
               >
                 <Link
                   href={item.href}
-                  className={cn(
-                    "flex items-center gap-1 px-4 py-2 text-sm font-medium text-foreground hover:text-primary transition-colors",
-                    activeDropdown === item.name && "text-primary"
-                  )}
+                  className={
+                    "flex items-center gap-1 px-4 py-2 text-sm font-medium hover:text-primary transition-colors " +
+                    (activeDropdown === item.name ? "text-primary" : "text-foreground")
+                  }
                 >
                   {item.name}
                   {item.dropdown && <ChevronDown className="w-4 h-4" />}

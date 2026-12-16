@@ -207,12 +207,19 @@ export default function HomePage() {
             <div className={`flex flex-col ${product.reverse ? 'md:flex-row-reverse' : 'md:flex-row'} items-center gap-8 md:gap-12`}>
               <div className="w-full md:w-1/2">
                 <div className="relative aspect-[4/3] overflow-hidden">
-                  <Image
-                    src={product.image}
-                    alt={product.title}
-                    fill
-                    className={product.fit ?? "object-cover"}
-                  />
+                  <picture>
+                    {product.image.endsWith(".jpg") && (
+                      <source type="image/avif" srcSet={product.image.replace("/images/", "/generated/").replace(".jpg", ".avif")} />
+                    )}
+                    <Image
+                      src={product.image}
+                      alt={product.title}
+                      fill
+                      loading="lazy"
+                      fetchPriority="low"
+                      className={product.fit ?? "object-cover"}
+                    />
+                  </picture>
                 </div>
               </div>
               <div className="w-full md:w-1/2">

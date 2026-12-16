@@ -5,7 +5,9 @@ on:
     branches: ["phase1/**"]
     paths:
       - ".github/workflows/lighthouse.yml"
-      - "scripts/lighthouse.mjs"
+      - "scripts/**"
+      - "next.config.mjs"
+      - "package.json"
       - "app/**"
       - "components/**"
       - "lib/**"
@@ -36,8 +38,9 @@ jobs:
           export PATH="$RUNNER_TEMP/node_modules/.bin:$PATH"
           google-chrome --version
           lighthouse --version
-          pnpm start --hostname 127.0.0.1 &
+          node node_modules/next/dist/bin/next start --hostname 127.0.0.1 &
           server=$!
           trap 'kill "$server"' EXIT
+          sleep 1
           curl -fsS --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:3000/ -o /dev/null
           node scripts/lighthouse.mjs

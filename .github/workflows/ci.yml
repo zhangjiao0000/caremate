@@ -36,9 +36,10 @@ jobs:
         run: pnpm build
       - name: Browser checks
         run: |
-          pnpm start --hostname 127.0.0.1 &
+          node node_modules/next/dist/bin/next start --hostname 127.0.0.1 &
           server=$!
           trap 'kill "$server"' EXIT
+          sleep 1
           curl -fsS --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:3000/ -o /dev/null
           pnpm test:browser
       - name: Audit dependencies
