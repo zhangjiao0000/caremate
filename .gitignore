@@ -11,3 +11,9 @@ node_modules/
 
 # Local originals and retired product catalogues
 /.catalogue-backups/
+
+# Local secrets (never commit real credentials)
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
