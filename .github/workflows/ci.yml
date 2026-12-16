@@ -35,6 +35,8 @@ jobs:
           ALLOW_INDEXING: "true"
         run: pnpm build
       - name: Browser checks
+        env:
+          EXPECTED_ORIGIN: https://caremate.example
         run: |
           node node_modules/next/dist/bin/next start --hostname 127.0.0.1 &
           server=$!

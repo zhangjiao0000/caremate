@@ -60,6 +60,7 @@ try {
   const robots = await (await fetch(base + "/robots.txt")).text()
   const urls = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), m => new URL(m[1]))
   const origin = urls[0]?.origin
+  if (process.env.EXPECTED_ORIGIN) assert.equal(origin, process.env.EXPECTED_ORIGIN)
   if (origin) {
     assert.deepEqual(new Set(urls.map(url => url.pathname)), new Set(pages.keys()))
     assert.ok(robots.includes(origin + "/sitemap.xml"))
@@ -105,6 +106,9 @@ try {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.getByRole("button", { name: "Open menu" }).click()
   assert.ok(await page.getByRole("button", { name: "Close menu" }).isVisible())
+  for (const href of await page.locator("header a[href]").evaluateAll(nodes => nodes.map(node => node.href))) {
+    links.add(href)
+  }
   await page.getByRole("button", { name: "Search products" }).click()
   const input = page.getByPlaceholder(/Try CM-1222/)
   await input.fill("CM3423")
@@ -123,7 +127,10 @@ try {
   }
   for (const href of links) {
     const url = new URL(href)
-    if (url.origin !== base) continue
+    if (url.origin !== base) {
+      assert.ok(["https:", "mailto:", "tel:"].includes(url.protocol), url.protocol)
+      continue
+    }
     if (url.hash) assert.ok(ids.has(url.pathname + url.hash), href)
     if (!pages.has(url.pathname)) {
       const res = await fetch(url)
