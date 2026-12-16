@@ -24,7 +24,7 @@ let checkedModels = 0
 async function checkModel(page, product, variant) {
   const sku = variant.sku
   if (product.variants.length > 1) {
-    const radio = page.getByRole("radio", { name: sku })
+    const radio = page.locator('input[type="radio"][value="' + sku + '"]')
     await radio.check()
     assert.ok(await radio.isChecked())
   }

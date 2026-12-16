@@ -1,7 +1,6 @@
 import { CompanyPhoto } from "@/components/company-photo"
-import { pageMeta } from "@/lib/seo"
+import { absolute, pageMeta } from "@/lib/seo"
 import { JsonLd } from "@/components/json-ld"
-import { absolute } from "@/lib/seo"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
@@ -82,6 +81,21 @@ export default function HomePage() {
       {/* Hero Section */}
       <section className="relative">
         <picture>
+          <source
+            type="image/avif"
+            media="(max-width: 639px)"
+            srcSet="/generated/home-hero-mobile.avif"
+            width={600}
+            height={630}
+          />
+          <source
+            type="image/avif"
+            media="(max-width: 1199px)"
+            srcSet="/generated/home-hero-tablet.avif"
+            width={1136}
+            height={416}
+          />
+          <source type="image/avif" srcSet="/generated/home-hero.avif" width={1920} height={330} />
           <source
             media="(max-width: 639px)"
             srcSet="/images/home-hero-mobile.webp"

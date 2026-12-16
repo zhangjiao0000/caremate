@@ -7,6 +7,7 @@ import { Footer } from '@/components/layout/footer'
 import { productCategories } from '@/lib/products'
 
 export const metadata: Metadata = {
+  icons: { icon: "/generated/logo.webp" },
   robots: { index: site.indexable, follow: site.indexable },
 }
 

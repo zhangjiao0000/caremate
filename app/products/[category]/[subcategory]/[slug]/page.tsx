@@ -1,6 +1,5 @@
-import { pageMeta } from "@/lib/seo"
+import { absolute, pageMeta } from "@/lib/seo"
 import { JsonLd } from "@/components/json-ld"
-import { absolute } from "@/lib/seo"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowRight, Check, Download } from "lucide-react"

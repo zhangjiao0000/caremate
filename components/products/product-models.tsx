@@ -100,7 +100,7 @@ export function ProductModels({ name, category, images, variants, children }: Pr
       </div>
 
       <div className="mt-6 min-w-0 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:mt-0">
-        {!primary && <p className="p-6">No image available for {model.sku}.</p>}
+        {!primary && <p className="p-6">No image available for {model?.sku ?? name}.</p>}
         {primary && (
           <figure className="border border-border bg-muted/30">
             <div className="relative aspect-square">
