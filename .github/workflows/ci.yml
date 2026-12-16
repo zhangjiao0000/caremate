@@ -2,7 +2,7 @@ name: Build and dependency audit
 
 on:
   push:
-    branches: [main, "fix/**"]
+    branches: [main, "fix/**", "phase1/**"]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -11,6 +11,38 @@ permissions:
   contents: read
 
 jobs:
+  resolve:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/phase1/foundation-optimization'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+      - run: corepack enable
+      - name: Resolve candidate versions in isolation
+        run: |
+          node <<'NODE'
+          const p=require('./package.json'),fs=require('fs')
+          for(const k of Object.keys(p.dependencies)) if(!['@vercel/analytics','@radix-ui/react-dialog','clsx','cmdk','lucide-react','next','react','react-dom','tailwind-merge'].includes(k))delete p.dependencies[k]
+          Object.assign(p.dependencies,{next:'16.5.2',react:'19.3.1','react-dom':'19.3.1'})
+          Object.assign(p.devDependencies,{postcss:'8.5.35',eslint:'10.17.0','@next/eslint-plugin-next':'16.5.2','typescript-eslint':'^8.0.0','playwright-core':'1.66.0'})
+          p.pnpm.overrides.postcss=p.devDependencies.postcss
+          p.pnpm.overrides['baseline-browser-mapping']='2.11.44'
+          delete p.pnpm.overrides.lodash
+          fs.writeFileSync('package.json',JSON.stringify(p,null,2)+'\n')
+          NODE
+          pnpm install --lockfile-only
+          pnpm install --frozen-lockfile
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: candidate-lock
+          path: pnpm-lock.yaml
+          retention-days: 1
+      - run: pnpm audit
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -32,3 +64,4 @@ jobs:
       - name: Audit dependencies
         if: ${{ !cancelled() }}
         run: pnpm audit --audit-level high
+
